@@ -68,7 +68,7 @@ export function Projects() {
           description="Each project is a production-oriented system built around a real problem, with a defined architecture, data flow, APIs and engineering decisions. Select a system to inspect its architecture."
         />
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           {/* station list */}
           <ul className="flex flex-col gap-3" role="tablist" aria-label="Projects">
             {projects.map((proj, i) => {

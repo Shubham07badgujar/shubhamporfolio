@@ -34,7 +34,7 @@ export function Leadership() {
           />
           <div className="relative">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading eyebrow="Beyond code" title="Command center." className="!mb-0" />
+              <SectionHeading eyebrow="Beyond code" title="Command center." id="leadership-title" className="!mb-0" />
               <ul className="flex flex-wrap gap-2" aria-label="Values">
                 {leadershipValues.map((v) => (
                   <li key={v} className="rounded-full border border-line px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">

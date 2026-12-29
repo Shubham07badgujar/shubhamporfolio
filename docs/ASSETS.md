@@ -242,9 +242,9 @@ Keep each under ~200 KB, and prefer WebP.
 
 ## Open Graph / preview image
 
-Not currently set, so links shared to social platforms show no preview card.
-To add one: put a 1200×630 image at `public/images/og.jpg` and extend the
-`openGraph` block in `src/app/layout.tsx`.
+`src/app/opengraph-image.jpg` (1200×630, cropped from the hero poster) is the
+preview card for every page; Next.js picks it up by filename. Its alt text is in
+`opengraph-image.alt.txt`. Replace the image if the hero poster changes.
 
 ---
 

@@ -47,9 +47,10 @@ except `npm run hero:video` still works.
 
 ## 2. Environment variables
 
-**The site needs none.** There is not a single `process.env` reference in
-`src/`; all content is committed data under `src/data/`, so it builds and runs
-with no configuration.
+**You need to set none.** The only variable `src/` reads is `URL`, which Netlify
+provides at build time and which falls back to `http://localhost:3000` locally.
+All content is committed data under `src/data/`, so the site builds and runs with
+no configuration.
 
 `.env.example` documents the optional variables consumed by the asset scripts in
 `scripts/`. Copy it only if you intend to regenerate assets:
@@ -104,19 +105,22 @@ Then serve the build:
 npm start
 ```
 
-The build prerenders 15 pages. Expect output like:
+The build prerenders 18 routes. Expect output like:
 
 ```
 Route (app)
 ┌ ○ /
 ├ ○ /_not-found
+├ ○ /opengraph-image.jpg
 ├ ○ /projects
 ├   /projects/[slug]
 │ ├ ● /projects/erp
 │ ├ ● /projects/food-donation-system
 │ ├ ● /projects/krishibandhu
 │ └ ● [+6 more paths]
-└ ○ /quick
+├ ○ /quick
+├ ○ /robots.txt
+└ ○ /sitemap.xml
 ```
 
 To run everything CI would run:

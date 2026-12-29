@@ -131,6 +131,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="My Journey · 2022 → 2026"
           title="Four years, five chapters, one path."
+          id="journey-title"
           description="Scroll to travel the path. Each year is a node in the story — from the first line of C to intelligent systems in production."
         />
       </div>

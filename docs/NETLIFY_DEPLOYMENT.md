@@ -101,9 +101,10 @@ in your local `.next`.
 
 ## Environment variables
 
-**None are required.** The application reads no environment variables — `src/`
-contains no `process.env` references, and every piece of content is committed
-data under `src/data/`.
+**None need setting.** The application reads only `URL`, which Netlify provides
+at build time, to write absolute addresses into share images, the sitemap and
+`robots.txt` (see `src/lib/site.ts`). Every piece of content is committed data
+under `src/data/`.
 
 The only build-image setting is `NODE_VERSION`, already pinned to `22` in
 `netlify.toml`.

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { projects } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { scrollToTarget } from "@/components/providers/SmoothScroll";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { ArchThumb } from "./ArchThumb";
 import { cn } from "@/lib/utils";
@@ -49,6 +50,13 @@ export function Projects() {
   const [active, setActive] = useState(0);
   const p = projects[active];
 
+  const select = (i: number) => {
+    setActive(i);
+    // Below `lg` the viewer stacks under the whole list, so without this a tap
+    // would change a panel the visitor cannot see.
+    if (!window.matchMedia("(min-width: 1024px)").matches) scrollToTarget("#project-viewer", -88);
+  };
+
   return (
     <section id="projects" className="section relative" aria-labelledby="projects-title">
       <div className="absolute inset-0 grid-bg opacity-40" aria-hidden />
@@ -56,6 +64,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected work"
           title="Systems I've engineered."
+          id="projects-title"
           description="Each project is a production-oriented system built around a real problem, with a defined architecture, data flow, APIs and engineering decisions. Select a system to inspect its architecture."
         />
 
@@ -72,7 +81,7 @@ export function Projects() {
                       role="tab"
                       aria-selected={isActive}
                       aria-controls="project-viewer"
-                      onClick={() => setActive(i)}
+                      onClick={() => select(i)}
                       className={cn(
                         "group relative h-[148px] w-full overflow-hidden rounded-2xl border text-left",
                         "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",

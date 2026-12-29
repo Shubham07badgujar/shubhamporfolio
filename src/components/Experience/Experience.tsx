@@ -10,7 +10,7 @@ export function Experience() {
   return (
     <section id="experience" className="section relative" aria-labelledby="experience-title">
       <div className="container-x">
-        <SectionHeading eyebrow="Experience" title="Where the work met the world." />
+        <SectionHeading eyebrow="Experience" title="Where the work met the world." id="experience-title" />
         <ol className="space-y-6">
           {experience.map((e) => (
             <li key={e.id}>
@@ -63,14 +63,26 @@ export function Experience() {
                     )}
                     <div>
                       <p className="eyebrow mb-3">Work</p>
-                      <ul className="grid gap-2 sm:grid-cols-2">
-                        {e.responsibilities.map((r) => (
-                          <li key={r} className="flex items-start gap-2 text-sm text-muted">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
-                            {r}
-                          </li>
-                        ))}
-                      </ul>
+                      {e.highlights && (
+                        <ul className="grid gap-5 lg:grid-cols-3 lg:gap-8">
+                          {e.highlights.map((h) => (
+                            <li key={h.title}>
+                              <h4 className="text-sm font-medium text-fg">{h.title}</h4>
+                              <p className="mt-1.5 text-sm leading-relaxed text-muted">{h.detail}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {e.responsibilities && (
+                        <ul className="grid gap-2 sm:grid-cols-2">
+                          {e.responsibilities.map((r) => (
+                            <li key={r} className="flex items-start gap-2 text-sm text-muted">
+                              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden />
+                              {r}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       {e.stack && (
                         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
                           {e.stack.map((t) => (

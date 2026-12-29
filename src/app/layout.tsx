@@ -5,11 +5,13 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
 import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.fullName} — An Interactive Engineering Experience`,
     template: `%s · ${profile.fullName}`,
@@ -23,11 +25,12 @@ export const metadata: Metadata = {
     "Data Science",
     "Portfolio",
   ],
+  // No title or description here: each page's own are used for its link preview.
   openGraph: {
-    title: `${profile.fullName} — Interactive Portfolio`,
-    description: profile.tagline,
+    siteName: profile.fullName,
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

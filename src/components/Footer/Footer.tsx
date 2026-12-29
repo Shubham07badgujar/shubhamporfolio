@@ -190,7 +190,8 @@ export function Footer() {
             <Link href="/quick" className="transition-colors hover:text-fg">
               Quick View ↗
             </Link>
-            <a href="#home" className="transition-colors hover:text-fg">
+            {/* "#top" is the browser's built-in top-of-page target, so it works on every route */}
+            <a href="#top" className="transition-colors hover:text-fg">
               Back to top ↑
             </a>
           </div>

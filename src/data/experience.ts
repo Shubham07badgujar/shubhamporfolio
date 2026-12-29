@@ -11,7 +11,10 @@ export type Experience = {
   current?: boolean;
   /** Named deliverable, where the role centred on one. */
   project?: string;
-  responsibilities: string[];
+  /** Short task list. Use `highlights` instead when each item needs a sentence. */
+  responsibilities?: string[];
+  /** Titled areas of work with a full description. */
+  highlights?: { title: string; detail: string }[];
   /** Tooling the role runs on, shown as chips. */
   stack?: string[];
   projectSlug?: string;
@@ -20,22 +23,30 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     id: "dr-joshis",
-    role: "Web Developer",
+    role: "Data Analyst & Web Developer",
     company: "Dr. Joshi's Holistic Multispecialty Clinic",
-    period: "Jul 2026 – Present",
-    start: "2026-07",
+    period: "Aug 2026 – Present",
+    start: "2026-08",
     location: "Mumbai, Maharashtra, India",
     current: true,
-    responsibilities: [
-      "MERN stack development",
-      "Custom AI integration into web systems",
-      "API integration",
-      "Application optimization",
-      "Website maintenance and bug fixing",
-      "CRM workflow automation",
-      "AI-assisted development using Claude",
+    highlights: [
+      {
+        title: "Data Analysis & Reporting",
+        detail:
+          "Analyzed patient, billing, and operational data across 6 clinics using SQL and Python. Identified inactive patients, overdue follow-ups, and data-quality issues, generating actionable Excel reports for management.",
+      },
+      {
+        title: "Pricing & Revenue Management",
+        detail:
+          "Implemented pricing rules, 25% discount limits, approval-based exceptions up to 50%, GST-aware billing, and audit logs to prevent price leakage and improve revenue accuracy.",
+      },
+      {
+        title: "Database & Inventory Management",
+        detail:
+          "Managed PostgreSQL databases with 100+ version-controlled migrations, backups, and audit trails. Analyzed 180-day sales history for inventory reconciliation and stock optimization.",
+      },
     ],
-    stack: ["MongoDB", "Express", "React", "Node.js", "Zoho Creator", "Make.com", "Claude"],
+    stack: ["SQL", "Python", "PostgreSQL", "Excel", "MongoDB", "Express", "React", "Node.js", "Zoho Creator", "Make.com", "Claude"],
   },
   {
     id: "paarsh",

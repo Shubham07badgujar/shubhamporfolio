@@ -102,13 +102,24 @@ export default function QuickView() {
                 </div>
                 {e.location && <p className="mt-1 text-xs text-dim">{e.location}</p>}
                 {e.project && <p className="mt-2 text-sm text-muted">Project: {e.project}</p>}
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {e.responsibilities.map((r) => (
-                    <li key={r} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs text-muted">
-                      {r}
-                    </li>
-                  ))}
-                </ul>
+                {e.highlights && (
+                  <ul className="mt-3 space-y-2">
+                    {e.highlights.map((h) => (
+                      <li key={h.title} className="text-sm leading-relaxed text-muted">
+                        <span className="font-medium text-fg/85">{h.title}:</span> {h.detail}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {e.responsibilities && (
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {e.responsibilities.map((r) => (
+                      <li key={r} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs text-muted">
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

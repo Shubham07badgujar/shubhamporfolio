@@ -45,7 +45,8 @@ typed data in `src/data/`.
 
 Section paths (`/about`, `/skills`, `/contact`, …) redirect to their anchors on
 `/`; `/education` points at `/#about`, since education is rendered inside the
-About section. 15 pages are prerendered at build time.
+About section. 18 routes are prerendered at build time, counting the sitemap,
+robots file and share image.
 
 ---
 
@@ -98,7 +99,7 @@ engineering decisions, features and outcome.
 
 | Role | Organisation | Period |
 | --- | --- | --- |
-| Web Developer | Dr. Joshi's Holistic Multispecialty Clinic | Jul 2026 – Present |
+| Data Analyst & Web Developer | Dr. Joshi's Holistic Multispecialty Clinic | Aug 2026 – Present |
 | Data Science Intern | Paarsh Infotech Pvt. Ltd. | Jan 2 – Jun 30, 2026 |
 
 ### Achievements
@@ -203,20 +204,20 @@ npm run verify
 | Script | Does |
 | --- | --- |
 | `npm run dev` | Dev server on :3000 |
-| `npm run build` | Production build (15 prerendered pages) |
+| `npm run build` | Production build (18 prerendered routes) |
 | `npm start` | Serve the build |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run verify` | typecheck → lint → build |
 | `npm run avatar` | Regenerate the transparent cut-out |
 | `npm run hero:video` | Re-encode the hero plate (720p, ~0.9 MB) |
+| `npm run deploy:preview` | Netlify draft deploy |
+| `npm run deploy` | Netlify production deploy |
 
 The two asset scripts run under `node --env-file-if-exists=.env`, so they read
 their input paths from a `.env` in the project root if one exists and run on
 their defaults if it does not. Copy `.env.example` to `.env` to change them —
 see [docs/ASSETS.md](docs/ASSETS.md).
-| `npm run deploy:preview` | Netlify draft deploy |
-| `npm run deploy` | Netlify production deploy |
 
 ---
 

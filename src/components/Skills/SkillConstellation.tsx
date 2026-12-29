@@ -40,6 +40,10 @@ export function SkillConstellation({ className }: { className?: string }) {
     const cv = canvas.current;
     if (!cv) return;
     const ctx = cv.getContext("2d")!;
+    // Canvas silently rejects a `font` containing var(), so resolve the families first.
+    const css = getComputedStyle(cv);
+    const sans = css.getPropertyValue("--font-geist-sans").trim() || "system-ui";
+    const mono = css.getPropertyValue("--font-geist-mono").trim() || "ui-monospace";
     let raf = 0;
     let w = 0;
     let h = 0;
@@ -155,7 +159,7 @@ export function SkillConstellation({ className }: { className?: string }) {
           ctx.arc(n.x, n.y, hover === n.cat ? 7 : 5.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = "#f4f4f7";
-          ctx.font = "600 12px var(--font-geist-sans), system-ui, sans-serif";
+          ctx.font = `600 12px ${sans}, sans-serif`;
           ctx.textAlign = "center";
           ctx.fillText(n.label, n.x, n.y - 16);
         } else {
@@ -166,9 +170,11 @@ export function SkillConstellation({ className }: { className?: string }) {
           if (hover === n.cat || !hover) {
             ctx.globalAlpha = hover === n.cat ? 0.95 : 0.55;
             ctx.fillStyle = "#c9c9d6";
-            ctx.font = "10px var(--font-geist-mono), monospace";
+            ctx.font = `10px ${mono}, monospace`;
             ctx.textAlign = "center";
-            ctx.fillText(n.label, n.x, n.y - 8);
+            // nodes can drift to the rim; keep their labels fully inside the canvas
+            const half = ctx.measureText(n.label).width / 2 + 6;
+            ctx.fillText(n.label, clamp(n.x, half, w - half), Math.max(14, n.y - 8));
           }
         }
       });

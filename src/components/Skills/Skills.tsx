@@ -16,6 +16,7 @@ export function Skills() {
         <SectionHeading
           eyebrow="Skills"
           title="A constellation, not a checklist."
+          id="skills-title"
           description="Hover or focus a category to light up what connects to it."
         />
 

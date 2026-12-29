@@ -22,6 +22,7 @@ export function Achievements() {
         <SectionHeading
           eyebrow="Achievements"
           title="The trophy room."
+          id="achievements-title"
           description="Five results that mark the turns in the journey. Each object is drawn from what the achievement actually was."
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
